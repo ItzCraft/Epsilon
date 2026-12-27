@@ -34,7 +34,7 @@ public class LoreBlocks{
             requirements(Category.logic, buildVisibility= BuildVisibility.editorOnly, with(KallisteaItems.calcite, 14884252));
             health = 1;
             size = 1;
-            imageName = "newspaper-1";
+            imageName = "epsilon-newspaper-1";
             dialogName = "incers-newspaper";
         }};
 

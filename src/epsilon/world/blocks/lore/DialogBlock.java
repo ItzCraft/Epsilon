@@ -11,8 +11,8 @@ import mindustry.world.Block;
 import mindustry.world.meta.BuildVisibility;
 import mindustry.ui.dialogs.BaseDialog;
 
+// test
 public class DialogBlock extends Block{
-    // idk If it gonna work with Textureregion
     public String imageName;
     public String dialogName;
 
@@ -32,10 +32,13 @@ public class DialogBlock extends Block{
         @Override
         public void buildConfiguration(Table table){
             table.button(Icon.eye, Styles.cleari, () -> {
-                BaseDialog dialog = new BaseDialog(Core.bundle.get(dialogName));
+                BaseDialog dialog = new BaseDialog(dialogName != null ? Core.bundle.get(dialogName) : "");
                 dialog.cont.center();
-                dialog.cont.add(Core.bundle.get(imageName)).center();
+                dialog.cont.image(Core.atlas.find(imageName)).center();
                 dialog.addCloseButton();
+                dialog.hidden(() -> {
+                        Vars.state.set(GameState.State.playing);
+                });
                 Vars.state.set(GameState.State.paused);
                 dialog.show();
             }).size(50f);
